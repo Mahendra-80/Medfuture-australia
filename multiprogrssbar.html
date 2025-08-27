@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+            .progress-container {
+  position: relative;
+  display: inline-block;
+}
+
+.progress-counter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  font-weight: bold;
+}
+
+    </style>
+</head>
+<body>
+    <div class="progress-container">
+        <canvas id="progressCanvas1" width="200" height="200"></canvas>
+        <span id="progressCounter1" class="progress-counter">0%</span>
+      </div>
+      
+      <div class="progress-container">
+        <canvas id="progressCanvas2" width="200" height="200"></canvas>
+        <span id="progressCounter2" class="progress-counter">0%</span>
+      </div>
+      
+      <div class="progress-container">
+        <canvas id="progressCanvas3" width="200" height="200"></canvas>
+        <span id="progressCounter3" class="progress-counter">0%</span>
+      </div>
+<!-- <script>
+    document.addEventListener("DOMContentLoaded", function() {
+    class ProgressBar {
+        constructor(canvasId, counterId, radius) {
+        this.canvas = document.getElementById(canvasId);
+        this.context = this.canvas.getContext("2d");
+        this.counter = document.getElementById(counterId);
+        this.radius = radius;
+        this.currentProgress = 0;
+        this.targetProgress = 0;
+        this.animationSpeed = 1;
+        }
+        setProgress(progress) {
+        this.targetProgress = progress;
+        this.animateProgress();
+    }
+    animateProgress() {
+        if (this.currentProgress < this.targetProgress) {
+        this.currentProgress += this.animationSpeed;
+        this.drawProgress();
+        requestAnimationFrame(this.animateProgress.bind(this));
+        }
+    }
+    drawProgress() {
+        const centerX = this.canvas.width / 2;
+        const centerY = this.canvas.height / 2;
+        const startAngle = -Math.PI / 2; // Start at the top
+        const endAngle = startAngle + (2 * Math.PI);
+        // Clear canvas
+        this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+        // Draw background circle
+        this.context.beginPath();
+        this.context.arc(centerX, centerY, this.radius, startAngle, endAngle);
+        this.context.lineWidth = 10;
+        this.context.strokeStyle = "#f2f2f2";
+        this.context.stroke();
+
+        // Draw progress arc
+        const progressAngle = (2 * Math.PI) * (this.currentProgress / 100) + startAngle;
+        this.context.beginPath();
+        this.context.arc(centerX, centerY, this.radius, startAngle, progressAngle);
+        this.context.lineWidth = 10;
+        this.context.strokeStyle = "#4caf50";
+        this.context.stroke();
+
+        // Update progress counter
+        this.counter.textContent = this.currentProgress + "%";
+    }
+
+  }
+
+  // Create instances of ProgressBar
+  const progressBar1 = new ProgressBar("progressCanvas1", "progressCounter1", 80);
+  const progressBar2 = new ProgressBar("progressCanvas2", "progressCounter2", 60);
+  const progressBar3 = new ProgressBar("progressCanvas3", "progressCounter3", 40);
+
+  // Set progress for each progress bar
+  progressBar1.setProgress(75);
+  progressBar2.setProgress(50);
+  progressBar3.setProgress(25);
+});
+
+</script>       -->
+<script>
+  window.onload = function() {
+  class ProgressBar {
+    constructor(canvasId, counterId, radius) {
+      this.canvas = document.getElementById(canvasId);
+      this.context = this.canvas.getContext("2d");
+      this.counter = document.getElementById(counterId);
+      this.radius = radius;
+      this.currentProgress = 0;
+      this.targetProgress = 0;
+      this.animationSpeed = 1;
+    }
+
+    setProgress(progress) {
+      this.targetProgress = progress;
+      this.animateProgress();
+    }
+
+    animateProgress() {
+      if (this.currentProgress < this.targetProgress) {
+        this.currentProgress += this.animationSpeed;
+        this.drawProgress();
+        requestAnimationFrame(this.animateProgress.bind(this));
+      }
+    }
+
+    drawProgress() {
+      const centerX = this.canvas.width / 2;
+      const centerY = this.canvas.height / 2;
+      const startAngle = -Math.PI / 2; // Start at the top
+      const endAngle = startAngle + 2 * Math.PI;
+
+      this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+      this.context.beginPath();
+      this.context.arc(centerX, centerY, this.radius, startAngle, endAngle);
+      this.context.lineWidth = 10;
+      this.context.strokeStyle = "#f2f2f2";
+      this.context.stroke();
+
+      const progressAngle = (2 * Math.PI) * (this.currentProgress / 100) + startAngle;
+      this.context.beginPath();
+      this.context.arc(centerX, centerY, this.radius, startAngle, progressAngle);
+      this.context.lineWidth = 10;
+      this.context.strokeStyle = "#4caf50";
+      this.context.stroke();
+
+      this.counter.textContent = this.currentProgress + "%";
+    }
+  }
+
+  const progressBar1 = new ProgressBar("progressCanvas1", "progressCounter1", 80);
+  const progressBar2 = new ProgressBar("progressCanvas2", "progressCounter2", 60);
+  const progressBar3 = new ProgressBar("progressCanvas3", "progressCounter3", 40);
+
+  progressBar1.setProgress(75);
+  progressBar2.setProgress(50);
+  progressBar3.setProgress(25);
+};
+
+</script>
+</body>
+</html>
